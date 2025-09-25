@@ -1,0 +1,49 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.code-workspace
+
+# Git
+*.orig
+
+# Build artifacts
+dist/
+build/
+out/
+bin/
+obj/
+*.tgz
+*.zip
+
+# Node / Python misc (if added later)
+node_modules/
+__pycache__/
+*.pyc
+
+# Docker
+*.tar
+
+# Helm
+charts/
+*.tgz
+
+# Terraform (if you add it later)
+.terraform/
+terraform.tfstate*
+crash.log
+
+# Dotnet
+*.user
+*.suo
+*.cache
+*.pdb
+*.mdb
+*.pidb
+*.svclog
+_ReSharper*/
+*.ncrunch*
+*.ndproj
+*.sln.docstates

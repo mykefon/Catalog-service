@@ -1,0 +1,11 @@
+# Common junk
+*.swp
+*.bak
+*.tmp
+.DS_Store
+.git/
+.idea/
+.vscode/
+# Chart build outputs
+*.tgz
+charts/

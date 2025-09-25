@@ -1,0 +1,18 @@
+image:
+  repository: docker.io/mykesrun/catalog-service
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  enabled: false
+  name: regcred  # if you make the repo private, set enabled:true and create this secret
+
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 8080
+
+vault:
+  role: "catalog-service"
+  secretPath: "secret/data/kafka/catalog-service"

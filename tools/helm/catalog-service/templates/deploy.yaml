@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-service
+  labels:
+    {{- include "catalog.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "catalog.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "catalog.selectorLabels" . | nindent 8 }}
+      annotations:
+        # ---- Vault Agent Injector (env-file template) ----
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: "{{ .Values.vault.role }}"
+        vault.hashicorp.com/agent-inject-secret-kafka: "{{ .Values.vault.secretPath }}"
+        vault.hashicorp.com/agent-inject-template-kafka: |
+          {{`{{- with secret "`}}{{ .Values.vault.secretPath }}{{`" -}}`}}
+          Kafka__BootstrapServers={{`{{ .Data.data.bootstrap }}`}}
+          Kafka__Sasl__Username={{`{{ .Data.data.username | default "" }}`}}
+          Kafka__Sasl__Password={{`{{ .Data.data.password | default "" }}`}}
+          Kafka__SecurityProtocol={{`{{ .Data.data.security_protocol | default "PLAINTEXT" }}`}}
+          Kafka__Sasl__Mechanism={{`{{ .Data.data.sasl_mechanism | default "PLAIN" }}`}}
+          Kafka__Topic={{`{{ .Data.data.topic | default "catalog.product.created.v1" }}`}}
+          {{`{{- end }}`}}
+        vault.hashicorp.com/agent-inject-file-kafka: "env"
+        vault.hashicorp.com/agent-pre-populate-only: "true"
+    spec:
+      serviceAccountName: catalog-service
+      {{- if .Values.imagePullSecrets.enabled }}
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecrets.name | quote }}
+      {{- end }}
+      containers:
+        - name: app
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/sh","-lc"]
+          args:
+            - |
+              if [ -f /vault/secrets/env ]; then
+                set -a
+                . /vault/secrets/env
+                set +a
+              fi
+              exec dotnet Company.CatalogService.dll
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10

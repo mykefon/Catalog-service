@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: catalog-service
+  annotations:
+    nginx.ingress.kubernetes.io/custom-http-errors: "400,401,404,500"
+    nginx.ingress.kubernetes.io/server-snippet: |
+      error_page 400 = /errorpages/400.html;
+      error_page 401 = /errorpages/401.html;
+      error_page 404 = /errorpages/404.html;
+      error_page 500 = /errorpages/500.html;
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: catalog-service.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: catalog-service
+                port:
+                  number: 8080
