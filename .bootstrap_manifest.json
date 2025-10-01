@@ -1,0 +1,517 @@
+{
+  "version": "1.1",
+  "generator": {
+    "name": "bootstrap_catalog_service_v4",
+    "version": "4.0.0",
+    "python": "3.10.5",
+    "run_at": "2025-09-27T17:36:40Z",
+    "cwd": "/Users/kelvinfon/DotNet/Catalog-service",
+    "platform": "macOS-14.5-x86_64-i386-64bit"
+  },
+  "inputs": {
+    "image_reg": "docker.io/mykesrun",
+    "namespace": "apps",
+    "flags": {
+      "force": false,
+      "clean": false,
+      "no_backup": false,
+      "dry_run": false
+    }
+  },
+  "environment": {
+    "hostname": "Kelvins-MacBook-Pro.local",
+    "system": "Darwin",
+    "release": "23.5.0",
+    "machine": "x86_64"
+  },
+  "components": [
+    {
+      "name": "ignore",
+      "paths": [
+        {
+          "path": ".gitignore",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 440,
+          "mode": "0644",
+          "sha256": "f79a74e81c32f8f549ff4dce3b4c272a1327dcb00ec1e22f4edc8a20533e78a5"
+        },
+        {
+          "path": "apps/catalog-service/.dockerignore",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 93,
+          "mode": "0644",
+          "sha256": "7f93e7f569d2b153b0c18a61e425db0a0e8b82459086c56cc48381a940ef81ec"
+        },
+        {
+          "path": "helm/catalog-service/.helmignore",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 100,
+          "mode": "0644",
+          "sha256": "aa05fc484368de04f521d8aba4b91a90d72a1939373fbd9c12195e9428e0fe7e"
+        }
+      ]
+    },
+    {
+      "name": "dotnet-app",
+      "paths": [
+        {
+          "path": "apps/catalog-service/Program.cs",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 3867,
+          "mode": "0644",
+          "sha256": "822c9f1cab877dd70bd9c647db2accba67dfb73ef1eec78f38a1714d7d01ae82"
+        },
+        {
+          "path": "apps/catalog-service/CatalogService.csproj",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 550,
+          "mode": "0644",
+          "sha256": "0716c18f3914bc7ef42c36c751b02955aef3016a1b3045242b7ac9364c145fc4"
+        },
+        {
+          "path": "apps/catalog-service/Dockerfile",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 346,
+          "mode": "0644",
+          "sha256": "95b10edd9af092fccd6fa297490f289d55b8e33f006a95e607f9dc06203a30a7"
+        },
+        {
+          "path": "apps/catalog-service/appsettings.json",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 133,
+          "mode": "0644",
+          "sha256": "610739b14e3ec96c3f42b1d9e2758ce34a0eedf76694db65ba86b6bdb94accff"
+        }
+      ]
+    },
+    {
+      "name": "helm-chart",
+      "paths": [
+        {
+          "path": "helm/catalog-service/Chart.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 90,
+          "mode": "0644",
+          "sha256": "ac669d0ed3443772ffab925ada656e3da99833ebff1f836c28ef0139cb4b71c3"
+        },
+        {
+          "path": "helm/catalog-service/values.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 365,
+          "mode": "0644",
+          "sha256": "0971f03138df2e453ddb21f92a91659a711a0733573345875e7f1616848d9037"
+        },
+        {
+          "path": "helm/catalog-service/templates/_helpers.tpl",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 253,
+          "mode": "0644",
+          "sha256": "63ac8d662ecdddf2f2ae9def2205d7969f98a8afec9581f8ed6b784e5abdc93c"
+        },
+        {
+          "path": "helm/catalog-service/templates/deploy.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 2481,
+          "mode": "0644",
+          "sha256": "051b4e94886c28762fde346c84b04cb92f3d7e96d1a816a55749bab17f9a2b4b"
+        },
+        {
+          "path": "helm/catalog-service/templates/service.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 290,
+          "mode": "0644",
+          "sha256": "2cf8eae2d32b0700ba309e60ce6cf7085a4632af9eed6b6c26ee19a97a25fbae"
+        },
+        {
+          "path": "helm/catalog-service/templates/serviceaccount.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 70,
+          "mode": "0644",
+          "sha256": "c88fe84b1e7aa461dbbf5aa9843f37d41a8b48e3bc64d6202f6649f61530ade1"
+        }
+      ]
+    },
+    {
+      "name": "gitops-app",
+      "paths": [
+        {
+          "path": "gitops/apps/catalog-service.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 389,
+          "mode": "0644",
+          "sha256": "7a9daae1d8543df5b0f1452d2b40ad23f6a4abe10b0c28794ed6dc000a619d73"
+        }
+      ]
+    },
+    {
+      "name": "vault",
+      "paths": [
+        {
+          "path": "k8s/vault/policy.hcl",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 129,
+          "mode": "0644",
+          "sha256": "44d742bbb1581a20841d211a732701a2b31a101b20075c1f881a6ff5e825e25e"
+        },
+        {
+          "path": "k8s/vault/README.md",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 932,
+          "mode": "0644",
+          "sha256": "150fdf4f431e1c0d4cb45cbe5e0886e0dbd6fb7c516ddf1f19e468ddcf0b3853"
+        }
+      ]
+    },
+    {
+      "name": "ingress-error-pages",
+      "paths": [
+        {
+          "path": "k8s/ingress/error-pages/400.html",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 98,
+          "mode": "0644",
+          "sha256": "a4850b17e7d39142dbc9342fa8a9b11a102aa223171f9b820bbac2433a1180a0"
+        },
+        {
+          "path": "k8s/ingress/error-pages/401.html",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 93,
+          "mode": "0644",
+          "sha256": "7fc75f65cf0f14803e880806f1b6e442a603dc2ddaac33c1419b871ab1fc6be9"
+        },
+        {
+          "path": "k8s/ingress/error-pages/404.html",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 113,
+          "mode": "0644",
+          "sha256": "e2395735fbb0fd73ef3496a2cb4b552bf0e2b4254b73c201f3eafa4152744116"
+        },
+        {
+          "path": "k8s/ingress/error-pages/500.html",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 102,
+          "mode": "0644",
+          "sha256": "c1b5b193075f11a95a87451ba6b395ebc82be7827ef3483b95d83bd4d18b3183"
+        },
+        {
+          "path": "k8s/ingress/error-pages/ingress.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 682,
+          "mode": "0644",
+          "sha256": "b1d04d96af19076c2d678ff71f950bbbe16132d404e3ac6070cca1dcd2f8a1ab"
+        }
+      ]
+    },
+    {
+      "name": "logging",
+      "paths": [
+        {
+          "path": "k8s/logging/fluent-bit/configmap.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 1424,
+          "mode": "0644",
+          "sha256": "95aaca66518f2710b6f68e18cf9d611269d5d1d57c4d71d6ad168f5c9f09a6e2"
+        },
+        {
+          "path": "k8s/logging/fluent-bit/daemonset.yaml",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 986,
+          "mode": "0644",
+          "sha256": "934949926050358027a801aa5925aadac58f92a68408f05d719e5a8a4fbf69f8"
+        }
+      ]
+    },
+    {
+      "name": "root",
+      "paths": [
+        {
+          "path": "README.md",
+          "created": false,
+          "overwritten": false,
+          "backup": null,
+          "size": 1280,
+          "mode": "0644",
+          "sha256": "bc01f9fd3773a1b673b5d566beb5819d44013f144fa15007fa69bd85d587e801"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 440,
+      "mode": "0644",
+      "sha256": "f79a74e81c32f8f549ff4dce3b4c272a1327dcb00ec1e22f4edc8a20533e78a5"
+    },
+    {
+      "path": "apps/catalog-service/.dockerignore",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 93,
+      "mode": "0644",
+      "sha256": "7f93e7f569d2b153b0c18a61e425db0a0e8b82459086c56cc48381a940ef81ec"
+    },
+    {
+      "path": "helm/catalog-service/.helmignore",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 100,
+      "mode": "0644",
+      "sha256": "aa05fc484368de04f521d8aba4b91a90d72a1939373fbd9c12195e9428e0fe7e"
+    },
+    {
+      "path": "apps/catalog-service/Program.cs",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 3867,
+      "mode": "0644",
+      "sha256": "822c9f1cab877dd70bd9c647db2accba67dfb73ef1eec78f38a1714d7d01ae82"
+    },
+    {
+      "path": "apps/catalog-service/CatalogService.csproj",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 550,
+      "mode": "0644",
+      "sha256": "0716c18f3914bc7ef42c36c751b02955aef3016a1b3045242b7ac9364c145fc4"
+    },
+    {
+      "path": "apps/catalog-service/Dockerfile",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 346,
+      "mode": "0644",
+      "sha256": "95b10edd9af092fccd6fa297490f289d55b8e33f006a95e607f9dc06203a30a7"
+    },
+    {
+      "path": "apps/catalog-service/appsettings.json",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 133,
+      "mode": "0644",
+      "sha256": "610739b14e3ec96c3f42b1d9e2758ce34a0eedf76694db65ba86b6bdb94accff"
+    },
+    {
+      "path": "helm/catalog-service/Chart.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 90,
+      "mode": "0644",
+      "sha256": "ac669d0ed3443772ffab925ada656e3da99833ebff1f836c28ef0139cb4b71c3"
+    },
+    {
+      "path": "helm/catalog-service/values.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 365,
+      "mode": "0644",
+      "sha256": "0971f03138df2e453ddb21f92a91659a711a0733573345875e7f1616848d9037"
+    },
+    {
+      "path": "helm/catalog-service/templates/_helpers.tpl",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 253,
+      "mode": "0644",
+      "sha256": "63ac8d662ecdddf2f2ae9def2205d7969f98a8afec9581f8ed6b784e5abdc93c"
+    },
+    {
+      "path": "helm/catalog-service/templates/deploy.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 2481,
+      "mode": "0644",
+      "sha256": "051b4e94886c28762fde346c84b04cb92f3d7e96d1a816a55749bab17f9a2b4b"
+    },
+    {
+      "path": "helm/catalog-service/templates/service.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 290,
+      "mode": "0644",
+      "sha256": "2cf8eae2d32b0700ba309e60ce6cf7085a4632af9eed6b6c26ee19a97a25fbae"
+    },
+    {
+      "path": "helm/catalog-service/templates/serviceaccount.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 70,
+      "mode": "0644",
+      "sha256": "c88fe84b1e7aa461dbbf5aa9843f37d41a8b48e3bc64d6202f6649f61530ade1"
+    },
+    {
+      "path": "gitops/apps/catalog-service.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 389,
+      "mode": "0644",
+      "sha256": "7a9daae1d8543df5b0f1452d2b40ad23f6a4abe10b0c28794ed6dc000a619d73"
+    },
+    {
+      "path": "k8s/vault/policy.hcl",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 129,
+      "mode": "0644",
+      "sha256": "44d742bbb1581a20841d211a732701a2b31a101b20075c1f881a6ff5e825e25e"
+    },
+    {
+      "path": "k8s/vault/README.md",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 932,
+      "mode": "0644",
+      "sha256": "150fdf4f431e1c0d4cb45cbe5e0886e0dbd6fb7c516ddf1f19e468ddcf0b3853"
+    },
+    {
+      "path": "k8s/ingress/error-pages/400.html",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 98,
+      "mode": "0644",
+      "sha256": "a4850b17e7d39142dbc9342fa8a9b11a102aa223171f9b820bbac2433a1180a0"
+    },
+    {
+      "path": "k8s/ingress/error-pages/401.html",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 93,
+      "mode": "0644",
+      "sha256": "7fc75f65cf0f14803e880806f1b6e442a603dc2ddaac33c1419b871ab1fc6be9"
+    },
+    {
+      "path": "k8s/ingress/error-pages/404.html",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 113,
+      "mode": "0644",
+      "sha256": "e2395735fbb0fd73ef3496a2cb4b552bf0e2b4254b73c201f3eafa4152744116"
+    },
+    {
+      "path": "k8s/ingress/error-pages/500.html",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 102,
+      "mode": "0644",
+      "sha256": "c1b5b193075f11a95a87451ba6b395ebc82be7827ef3483b95d83bd4d18b3183"
+    },
+    {
+      "path": "k8s/ingress/error-pages/ingress.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 682,
+      "mode": "0644",
+      "sha256": "b1d04d96af19076c2d678ff71f950bbbe16132d404e3ac6070cca1dcd2f8a1ab"
+    },
+    {
+      "path": "k8s/logging/fluent-bit/configmap.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 1424,
+      "mode": "0644",
+      "sha256": "95aaca66518f2710b6f68e18cf9d611269d5d1d57c4d71d6ad168f5c9f09a6e2"
+    },
+    {
+      "path": "k8s/logging/fluent-bit/daemonset.yaml",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 986,
+      "mode": "0644",
+      "sha256": "934949926050358027a801aa5925aadac58f92a68408f05d719e5a8a4fbf69f8"
+    },
+    {
+      "path": "README.md",
+      "created": false,
+      "overwritten": false,
+      "backup": null,
+      "size": 1280,
+      "mode": "0644",
+      "sha256": "bc01f9fd3773a1b673b5d566beb5819d44013f144fa15007fa69bd85d587e801"
+    }
+  ],
+  "summary": {
+    "created": 0,
+    "overwritten": 0,
+    "backed_up": 0,
+    "skipped": 24,
+    "deleted": 0,
+    "dry_run": false
+  },
+  "previous_manifest": {
+    "exists": true,
+    "path": "/Users/kelvinfon/DotNet/Catalog-service/.bootstrap_manifest.json",
+    "sha256": "59d46edd352b0c7d9422f35f9c05369182b80a19d81b2ea6b4c230bd45ef681f",
+    "clean_invoked": false
+  }
+}

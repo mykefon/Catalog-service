@@ -12,12 +12,14 @@ Adds:
 Run from the root of your (mostly empty) cloned repo:
   python3 tools/bootstrap_catalog_service_vault.py [--image-reg docker.io/mykesrun] [--namespace apps]
 """
-import argparse, json
+import argparse
+import json
 from pathlib import Path
+from typing import Any
 
 ROOT = Path.cwd()
 
-def write(path: Path, content: str):
+def write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         print(f"[i] Exists, skipping: {path}")
